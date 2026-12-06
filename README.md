@@ -93,6 +93,10 @@ Evaluated deterministically against model-independent ground truth in [`generate
 
 ![STRELA-Bench VLM Failure Matrix](generated_tasks/sample_batch_42/vlm_failure_matrix.png)
 
+### Track 2 Documentation Package
+* **Technical Explanation:** [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) (design decisions, assumptions, reused `SIH_118_` modules, variation strategy, model choices)
+* **Validation & Mutation Evidence:** [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) (4-gate audit metrics, mutation test proof, documented fixes, failure cases)
+
 ---
 
 # 🛡️ Underlying Platform: STRELA — H₂S Exposure Advisory & Plant Safety Platform
