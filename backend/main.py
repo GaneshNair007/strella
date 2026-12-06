@@ -41,6 +41,7 @@ from backend.intelligence.leak_triangulation import calculate_plant_leak_heatmap
 from backend.intelligence.neuro_screener import evaluate_neuro_olfactory_screen, NeuroScreeningResponse
 from backend.intelligence.lung_risk import calculate_chronic_lung_risk_score
 from backend.intelligence.incident_report import generate_oisd_form_a_pdf
+from backend.routes.factory_demo import router as factory_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -71,8 +72,14 @@ FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 TEMPLATES_DIR = os.path.join(FRONTEND_DIR, "templates")
 STATIC_DIR = os.path.join(FRONTEND_DIR, "static")
 
+GENERATED_TASKS_DIR = os.path.join(BASE_DIR, "generated_tasks")
+os.makedirs(GENERATED_TASKS_DIR, exist_ok=True)
+app.mount("/static/generated_tasks", StaticFiles(directory=GENERATED_TASKS_DIR), name="generated_tasks")
+
 if os.path.exists(STATIC_DIR):
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+app.include_router(factory_router)
 
 templates = Jinja2Templates(directory=TEMPLATES_DIR) if os.path.exists(TEMPLATES_DIR) else None
 

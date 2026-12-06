@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_003_multim",
+  "batch_seed": 42,
+  "task_seed": 42572,
+  "index": 2,
+  "archetype": "multimodal_statutory_referral",
+  "difficulty": "hard",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1042",
+  "plant_unit": "DHDS",
+  "badge_id": "BAND-1042-03",
+  "shift_hours": 12.0,
+  "prior_7day_load": 17.1,
+  "prior_shift_twa": 1.7,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 3.92,
+  "true_tier": "Danger",
+  "patch_rgb": [
+    236,
+    95,
+    26
+  ],
+  "nominal_delta_e": 88.27,
+  "statutory": {
+    "statutory_tier": "TIER 3 (CRITICAL)",
+    "clinical_action": "MANDATORY_OHC_REFERRAL",
+    "twa_low": 3.5,
+    "twa_high": 4.3,
+    "dose_low": 42.3,
+    "dose_high": 51.7,
+    "updated_7day_high": 68.8,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": true
+  },
+  "lighting": {
+    "ambient_profile": "clean_studio_D65",
+    "rgb_gain": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": 1.0,
+    "noise_sigma": 0.0
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      36,
+      24,
+      604,
+      456
+    ],
+    "header_bar": [
+      56,
+      36,
+      584,
+      64
+    ],
+    "sensing_card": [
+      60,
+      74,
+      362,
+      434
+    ],
+    "active_patch_label": [
+      108,
+      82,
+      314,
+      102
+    ],
+    "active_patch": [
+      146,
+      118,
+      276,
+      248
+    ],
+    "reference_bar_title": [
+      76,
+      260,
+      346,
+      278
+    ],
+    "reference_bar": [
+      74,
+      294,
+      348,
+      420
+    ],
+    "worker_card": [
+      376,
+      74,
+      584,
+      434
+    ],
+    "worker_badge_block": [
+      388,
+      86,
+      572,
+      248
+    ],
+    "qr_code": [
+      420,
+      264,
+      540,
+      384
+    ],
+    "patch_c_indicator": [
+      388,
+      402,
+      572,
+      424
+    ]
+  }
+}

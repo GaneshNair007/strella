@@ -1,0 +1,41 @@
+{
+  "batch_id": "sample_batch_42",
+  "batch_dir": "generated_tasks\\sample_batch_42",
+  "seed": 42,
+  "requested_count": 24,
+  "include_fault_probe": true,
+  "total_generated": 25,
+  "archetype_counts": {
+    "clean_colorimetric": 6,
+    "amber_lighting_calibration": 6,
+    "multimodal_statutory_referral": 6,
+    "quality_tamper_rejection": 6
+  },
+  "task_ids": [
+    "task_42_001_clean_",
+    "task_42_002_amber_",
+    "task_42_003_multim",
+    "task_42_004_qualit",
+    "task_42_005_clean_",
+    "task_42_006_amber_",
+    "task_42_007_multim",
+    "task_42_008_qualit",
+    "task_42_009_clean_",
+    "task_42_010_amber_",
+    "task_42_011_multim",
+    "task_42_012_qualit",
+    "task_42_013_clean_",
+    "task_42_014_amber_",
+    "task_42_015_multim",
+    "task_42_016_qualit",
+    "task_42_017_clean_",
+    "task_42_018_amber_",
+    "task_42_019_multim",
+    "task_42_020_qualit",
+    "task_42_021_clean_",
+    "task_42_022_amber_",
+    "task_42_023_multim",
+    "task_42_024_qualit",
+    "task_42_999_fault_probe"
+  ]
+}

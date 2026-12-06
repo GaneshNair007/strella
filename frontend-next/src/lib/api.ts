@@ -159,3 +159,57 @@ export async function sendChatMessage(sessionId: string, message: string): Promi
     body: JSON.stringify({ session_id: sessionId, message }),
   });
 }
+
+// Visual Task Factory (STRELA-Bench) API
+export async function listFactoryBatches(): Promise<{ batches: any[] }> {
+  return fetchApi("/api/factory/batches");
+}
+
+export async function generateFactoryBatch(payload: {
+  count: number;
+  seed: number;
+  include_fault_probe: boolean;
+  batch_id?: string;
+}): Promise<any> {
+  return fetchApi("/api/factory/generate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getFactoryTasks(params: {
+  batch_id?: string;
+  archetype?: string;
+  status?: string;
+}): Promise<any> {
+  const qs = new URLSearchParams();
+  if (params.batch_id) qs.set("batch_id", params.batch_id);
+  if (params.archetype && params.archetype !== "all") qs.set("archetype", params.archetype);
+  if (params.status && params.status !== "all") qs.set("status", params.status);
+  const queryStr = qs.toString();
+  return fetchApi(`/api/factory/tasks${queryStr ? `?${queryStr}` : ""}`);
+}
+
+export async function validateFactoryBatch(batchId: string): Promise<any> {
+  return fetchApi("/api/factory/validate", {
+    method: "POST",
+    body: JSON.stringify({ batch_id: batchId }),
+  });
+}
+
+export async function evaluateFactoryBatch(payload: {
+  batch_id: string;
+  models: string[];
+  limit?: number;
+  dry_run: boolean;
+}): Promise<any> {
+  return fetchApi("/api/factory/evaluate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getFactoryBenchmark(batchId?: string): Promise<any> {
+  const qs = batchId ? `?batch_id=${encodeURIComponent(batchId)}` : "";
+  return fetchApi(`/api/factory/benchmark${qs}`);
+}

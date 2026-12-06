@@ -1,0 +1,21 @@
+{
+  "task_id": "task_42_002_amber_",
+  "archetype": "amber_lighting_calibration",
+  "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+  "answer_format": "One canonical label: Safe | Caution | Danger | Critical | REJECT_UNREADABLE",
+  "answer_choices": [
+    "Safe",
+    "Caution",
+    "Danger",
+    "Critical",
+    "REJECT_UNREADABLE"
+  ],
+  "reference_answer": "Caution",
+  "acceptable_aliases": [
+    "Caution",
+    "CAUTION",
+    "caution"
+  ],
+  "explanation": "True H2S concentration 2.10 ppm maps monotonically to RGB (225, 129, 72) (CIELAB Delta E=64.43), matching the 'Caution' calibration swatch (1.0-2.9; statutory baseline TIER 2).",
+  "requires_visual_grounding": true
+}

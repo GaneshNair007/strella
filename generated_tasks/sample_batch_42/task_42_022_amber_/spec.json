@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_022_amber_",
+  "batch_seed": 42,
+  "task_seed": 44415,
+  "index": 21,
+  "archetype": "amber_lighting_calibration",
+  "difficulty": "hard",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1061",
+  "plant_unit": "SRU",
+  "badge_id": "BAND-1061-02",
+  "shift_hours": 8.0,
+  "prior_7day_load": 18.7,
+  "prior_shift_twa": 1.7,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 4.37,
+  "true_tier": "Danger",
+  "patch_rgb": [
+    229,
+    89,
+    23
+  ],
+  "nominal_delta_e": 88.48,
+  "statutory": {
+    "statutory_tier": "TIER 3 (CRITICAL)",
+    "clinical_action": "MANDATORY_OHC_REFERRAL",
+    "twa_low": 3.9,
+    "twa_high": 4.8,
+    "dose_low": 31.5,
+    "dose_high": 38.5,
+    "updated_7day_high": 57.2,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": true
+  },
+  "lighting": {
+    "ambient_profile": "sodium_vapor_amber_2200K",
+    "rgb_gain": [
+      1.22,
+      0.98,
+      0.62
+    ],
+    "rotation_deg": 0.64,
+    "scale": 0.973,
+    "noise_sigma": 5.13
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      41,
+      27,
+      599,
+      453
+    ],
+    "header_bar": [
+      61,
+      39,
+      575,
+      72
+    ],
+    "sensing_card": [
+      65,
+      78,
+      363,
+      432
+    ],
+    "active_patch_label": [
+      112,
+      86,
+      313,
+      108
+    ],
+    "active_patch": [
+      149,
+      122,
+      277,
+      250
+    ],
+    "reference_bar_title": [
+      83,
+      259,
+      346,
+      280
+    ],
+    "reference_bar": [
+      81,
+      292,
+      349,
+      418
+    ],
+    "worker_card": [
+      373,
+      76,
+      579,
+      428
+    ],
+    "worker_badge_block": [
+      384,
+      87,
+      565,
+      247
+    ],
+    "qr_code": [
+      418,
+      261,
+      536,
+      379
+    ],
+    "patch_c_indicator": [
+      388,
+      395,
+      567,
+      418
+    ]
+  }
+}

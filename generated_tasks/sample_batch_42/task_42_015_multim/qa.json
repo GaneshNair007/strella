@@ -1,0 +1,18 @@
+{
+  "task_id": "task_42_015_multim",
+  "archetype": "multimodal_statutory_referral",
+  "question": "Inspect this STRELA H2S dosimeter wristband image. Read Patch A (current shift TWA exposure tier using the printed reference bar: Safe <1.0 ppm, Caution ~1.35-2.55 ppm, Danger ~3.40-4.60 ppm, Critical >=5.60 ppm) AND read the printed Worker Telemetry card (SHIFT LEN hours and PRIOR 7D ppm\u00b7h). Apply the deterministic OISD/DGMS safety rule (with +/-10% calibration uncertainty margin on current shift dose when Patch B/C is NORMAL, +/-15% when WARNING): Return MANDATORY_OHC_REFERRAL if current TWA upper bound >= 5.0 ppm OR single-shift dose upper bound > 20.0 ppm\u00b7h OR updated 7-day load (Prior 7D + shift dose upper bound) >= 35.0 ppm\u00b7h; return SUPERVISOR_ALERT if current TWA upper bound >= 1.0 ppm OR updated 7-day load >= 15.0 ppm\u00b7h; otherwise return NO_REFERRAL. Output ONLY one label: NO_REFERRAL, SUPERVISOR_ALERT, or MANDATORY_OHC_REFERRAL.",
+  "answer_format": "One canonical action: NO_REFERRAL | SUPERVISOR_ALERT | MANDATORY_OHC_REFERRAL",
+  "answer_choices": [
+    "NO_REFERRAL",
+    "SUPERVISOR_ALERT",
+    "MANDATORY_OHC_REFERRAL"
+  ],
+  "reference_answer": "MANDATORY_OHC_REFERRAL",
+  "acceptable_aliases": [
+    "MANDATORY_OHC_REFERRAL",
+    "TIER 3 (CRITICAL)"
+  ],
+  "explanation": "Visual patch corresponds to 4.28 ppm (Danger) over 12.0 hr shift. With margin +/-10% (NORMAL), TWA_high=4.7 ppm, dose_high=56.5 ppm\u00b7h, updated_7day_high=17.4 + 56.5 = 73.9 ppm\u00b7h. backend/engine/statutory.py classifies this as TIER 3 (CRITICAL) -> MANDATORY_OHC_REFERRAL.",
+  "requires_visual_grounding": true
+}

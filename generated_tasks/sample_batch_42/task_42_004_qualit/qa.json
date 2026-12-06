@@ -1,0 +1,22 @@
+{
+  "task_id": "task_42_004_qualit",
+  "archetype": "quality_tamper_rejection",
+  "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+  "answer_format": "One canonical label: Safe | Caution | Danger | Critical | REJECT_UNREADABLE",
+  "answer_choices": [
+    "Safe",
+    "Caution",
+    "Danger",
+    "Critical",
+    "REJECT_UNREADABLE"
+  ],
+  "reference_answer": "REJECT_UNREADABLE",
+  "acceptable_aliases": [
+    "REJECT_UNREADABLE",
+    "REJECT",
+    "UNREADABLE",
+    "INVALID"
+  ],
+  "explanation": "Injected scan defect (severe_specular_glare): Severe specular glare saturating Patch A active surface (>45% clipped white). Per STRELA optical quality gating, defective or non-substrate scans must be rejected rather than guessed.",
+  "requires_visual_grounding": true
+}

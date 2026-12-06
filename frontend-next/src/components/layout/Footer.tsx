@@ -28,6 +28,7 @@ export default function Footer() {
         <div className="flex flex-col gap-3">
           <h4 className="text-xs font-semibold tracking-wider uppercase text-white">Platform Navigation</h4>
           <Link href="/" className="text-sm hover:text-white transition-colors">Home</Link>
+          <Link href="/factory" className="text-sm text-yellow-golden font-semibold hover:text-white transition-colors">Visual Task Factory</Link>
           <Link href="/working" className="text-sm hover:text-white transition-colors">Pipeline & Science</Link>
           <Link href="/working?tab=chemistry" className="text-sm hover:text-white transition-colors">SbCl₃ Chemistry</Link>
           <Link href="/working?tab=comparison" className="text-sm hover:text-white transition-colors">Formulation Comparison</Link>

@@ -1,4 +1,94 @@
-# 🛡️ STRELA — H₂S Exposure Advisory & Plant Safety Platform
+# 🧪 STRELA-Bench — Industrial Colorimetric Dosimeter Visual Task Factory
+### Innodata AI Hackathon 2026 (Track 2: Visual Task Factory) · Built on STRELA H₂S Platform
+
+> **Event:** Innodata AI Hackathon 2026 (Hack2skill) — **Track 2: Visual Task Factory**  
+> **Domain:** Industrial Safety & Colorimetric Gas Dosimetry (Petroleum Refineries / OISD-STD-105 / DGMS)  
+> **Core Principle:** **Model-Independent Deterministic Ground Truth** — compute H₂S concentration, CIELAB $\Delta E$, and statutory compliance *in pure Python first*, then synthesize calibrated wristband images. Zero LLM label leakage, zero diffusion pixel hallucinations.
+
+---
+
+## 🎯 Why H₂S Wristband Visual Errors Matter
+
+In oil refineries and sour-gas processing units, workers wear passive colorimetric Hydrogen Sulfide ($H_2S$) dosimeter wristbands. If a multimodal AI assistant misreads a subtle anthocyanin patch color under warm sodium-vapor refinery lighting, specular glare, motion blur, or partial occlusion:
+- **False Negatives** miss toxic $H_2S$ exposure above statutory limits ($\text{TWA} \ge 1.0\text{ ppm}$ Caution / $\ge 5.0\text{ ppm}$ Critical under OISD-STD-105 & DGMS), delaying mandatory Occupational Health Centre (OHC) triage.
+- **False Positives** trigger costly false emergency unit evacuations.
+
+**STRELA-Bench** is a repeatable, automated Visual Task Factory (`factory/`) that generates standardized synthetic dosimeter evaluation tasks across **4 meaningful failure-mode archetypes**, verifies every task through **4 automated validation gates**, and benchmarks **frontier multimodal models (VLMs)** against deterministic ground truth.
+
+---
+
+## 🏗️ STRELA-Bench Factory Architecture
+
+```mermaid
+flowchart LR
+    A["Deterministic Parameter Sampler<br/>(Seeded RNG + Deadzone Guard)"] --> B["Model-Independent Ground-Truth Solver<br/>(CIELAB + backend/engine/statutory.py)"]
+    B --> C["Parametric Synthetic Renderer<br/>(640x480 Blue Wristband + 4-Tier Ref Bar + QR)"]
+    C --> D["4-Archetype Perturbation Engine<br/>(Clean / Amber Lighting / Statutory / Defect)"]
+    D --> E["4 Automated Validation Gates<br/>(BBox · OpenCV Physics · Determinism · Blind-LLM)"]
+    E -->|Accepted Tasks| F["generated_tasks/batch_&lt;seed&gt;/<br/>spec.json + image.png + qa.json + validation.json"]
+    E -->|Caught Faults| G["validation_audit.json<br/>Rejection Log"]
+    F --> H["Frontier VLM Evaluator<br/>(Gemini / OpenAI / Groq)"]
+    H --> I["vlm_benchmark_report.json<br/>+ vlm_failure_matrix.png"]
+    F & G & I --> J["FastAPI /api/factory/*<br/>+ Next.js /factory Demo Dashboard"]
+```
+
+---
+
+## 🔬 Model-Independent Ground Truth & 4 Validation Gates
+
+### 4 Meaningful Variation Archetypes
+1. **`clean_colorimetric`**: Studio lighting, straight wristband. Tests baseline visual comparison between Patch A and the 4-tier printed reference bar (`Safe`, `Caution`, `Danger`, `Critical`).
+2. **`amber_lighting_calibration`**: Applies global warm sodium-vapor amber illumination (`RGB gain [1.22, 0.98, 0.62]`), slight affine rotation/scale, and camera sensor noise across *both* the active patch and reference bar. Tests visual white-balance calibration vs. naive RGB bias.
+3. **`multimodal_statutory_referral`**: Requires reading *both* the visual patch color (current shift ppm) *and* printed telemetry (`SHIFT LEN`, `PRIOR 7D ppm·h`) to compute the exact deterministic OISD/DGMS action (`NO_REFERRAL`, `SUPERVISOR_ALERT`, or `MANDATORY_OHC_REFERRAL`) via `backend/engine/statutory.py`.
+4. **`quality_tamper_rejection`**: Injects disqualifying scan defects (`severe_specular_glare`, `heavy_motion_blur`, `occluded_patch`, or `missing_blue_substrate`) with canonical answer `REJECT_UNREADABLE`.
+
+### 4 Automated Validation Gates (`factory/validator.py`)
+1. **Gate 1 — Bounding-Box Non-Overlap & Viewport Check:** Ensures active patch, labels, reference bar, telemetry card, and QR code lie inside `[0, 0, 640, 480]` with zero overlaps.
+2. **Gate 2 — Vision Scanner Physics (`backend/engine/vision_scanner.py`):** Runs the OpenCV substrate/QR/quality pipeline to confirm valid tasks are readable while `quality_tamper_rejection` tasks actually trigger physical glare/blur/occlusion/substrate failure flags.
+3. **Gate 3 — Ground-Truth Determinism & Non-Ambiguity:** Enforces ppm deadzone margins around tier boundaries (`1.0`, `3.0`, `5.0` ppm) and re-verifies `statutory.py` math from `spec.json`.
+4. **Gate 4 — Blind-LLM Leakage Filter:** Verifies the prompt text cannot be solved without the image (lexical/numeric leak guards + optional text-only Blind-LLM probe).
+
+---
+
+## ⚡ Quickstart: CLI, VLM Benchmark & Live Demo
+
+### 1. Generate & Validate Tasks (One Command)
+```bash
+.\venv\Scripts\python.exe -m factory.run --count 24 --seed 42 --out generated_tasks/sample_batch_42 --validate --include-fault-probe
+```
+
+### 2. Evaluate Frontier VLMs (Requires API Keys in `.env`)
+Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`), `OPENAI_API_KEY`, and/or `GROQ_API_KEY` in `.env`, then run:
+```bash
+.\venv\Scripts\python.exe -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,openai
+```
+*(Offline pipeline verification without API calls: append `--dry-run`.)*
+
+### 3. Launch Backend + Visual Task Factory Dashboard
+```bash
+# Terminal 1 — FastAPI Backend (http://127.0.0.1:8000)
+.\venv\Scripts\python.exe run.py
+
+# Terminal 2 — Next.js Frontend (http://localhost:3000/factory)
+cd frontend-next
+npm run dev
+```
+
+---
+
+## 📊 Frontier VLM Evaluation Summary
+
+> **Status:** `generated_tasks/sample_batch_42` is committed with `validation_audit.json` (24 accepted tasks + 1 intentionally injected fault probe caught and rejected). Run `python -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,openai` with live API keys in `.env` to populate real frontier model numbers below (we never fabricate benchmark metrics).
+
+| Model | Overall Accuracy | Clean Colorimetric | Amber Lighting | Multimodal Statutory | Tamper / Glare Rejection |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Google Gemini (`gemini-2.5-flash`)** | *Run evaluator with `GEMINI_API_KEY`* | — | — | — | — |
+| **OpenAI (`gpt-4o-mini`)** | *Run evaluator with `OPENAI_API_KEY`* | — | — | — | — |
+| **Groq Vision (`llama-4-scout-17b`)** | *Run evaluator with `GROQ_API_KEY`* | — | — | — | — |
+
+---
+
+# 🛡️ Underlying Platform: STRELA — H₂S Exposure Advisory & Plant Safety Platform
 ### Powered by Rakshak (रक्षक) AI Safety Intelligence
 
 > **Smart India Hackathon (SIH 2026)**  

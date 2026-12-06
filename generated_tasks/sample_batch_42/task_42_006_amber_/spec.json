@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_006_amber_",
+  "batch_seed": 42,
+  "task_seed": 42863,
+  "index": 5,
+  "archetype": "amber_lighting_calibration",
+  "difficulty": "hard",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1045",
+  "plant_unit": "FLARE HEADER",
+  "badge_id": "BAND-1045-01",
+  "shift_hours": 8.0,
+  "prior_7day_load": 8.3,
+  "prior_shift_twa": 0.4,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 4.11,
+  "true_tier": "Danger",
+  "patch_rgb": [
+    234,
+    92,
+    24
+  ],
+  "nominal_delta_e": 88.89,
+  "statutory": {
+    "statutory_tier": "TIER 3 (CRITICAL)",
+    "clinical_action": "MANDATORY_OHC_REFERRAL",
+    "twa_low": 3.7,
+    "twa_high": 4.5,
+    "dose_low": 29.6,
+    "dose_high": 36.2,
+    "updated_7day_high": 44.5,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": true
+  },
+  "lighting": {
+    "ambient_profile": "sodium_vapor_amber_2200K",
+    "rgb_gain": [
+      1.22,
+      0.98,
+      0.62
+    ],
+    "rotation_deg": 0.86,
+    "scale": 0.963,
+    "noise_sigma": 4.23
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      43,
+      28,
+      597,
+      452
+    ],
+    "header_bar": [
+      63,
+      40,
+      572,
+      74
+    ],
+    "sensing_card": [
+      67,
+      80,
+      363,
+      431
+    ],
+    "active_patch_label": [
+      114,
+      88,
+      312,
+      110
+    ],
+    "active_patch": [
+      151,
+      123,
+      278,
+      250
+    ],
+    "reference_bar_title": [
+      85,
+      259,
+      346,
+      280
+    ],
+    "reference_bar": [
+      84,
+      292,
+      350,
+      417
+    ],
+    "worker_card": [
+      372,
+      76,
+      577,
+      426
+    ],
+    "worker_badge_block": [
+      383,
+      88,
+      563,
+      247
+    ],
+    "qr_code": [
+      417,
+      260,
+      534,
+      377
+    ],
+    "patch_c_indicator": [
+      388,
+      392,
+      565,
+      416
+    ]
+  }
+}

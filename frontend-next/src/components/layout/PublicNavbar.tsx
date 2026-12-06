@@ -48,6 +48,16 @@ export default function PublicNavbar() {
           >
             Pipeline
           </Link>
+          <Link
+            href="/factory"
+            className={`text-sm font-semibold transition-colors px-3 py-1 rounded-full ${
+              pathname === "/factory"
+                ? "bg-teal-deep text-white"
+                : "bg-yellow-golden/80 text-charcoal hover:bg-yellow-golden"
+            }`}
+          >
+            Visual Task Factory
+          </Link>
           <a
             href="/#team"
             className="text-sm font-medium text-sage-muted hover:text-charcoal transition-colors"
@@ -99,6 +109,13 @@ export default function PublicNavbar() {
             className={`text-base py-2 ${pathname === "/working" ? "text-teal-deep font-semibold" : "text-charcoal"}`}
           >
             Pipeline
+          </Link>
+          <Link
+            href="/factory"
+            onClick={() => setMobileOpen(false)}
+            className={`text-base py-2 font-semibold ${pathname === "/factory" ? "text-teal-deep" : "text-charcoal"}`}
+          >
+            Visual Task Factory
           </Link>
           <a
             href="/#team"

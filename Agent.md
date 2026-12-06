@@ -251,3 +251,14 @@ Every advisory itemizes actions strictly in ascending priority order:
 | `POST` | `/api/screener/neuro-test` | Neuro-olfactory fatigue test endpoint |
 | `GET` | `/api/employees/{id}/lung-risk` | Chronic lung risk score breakdown |
 | `GET` | `/api/health` | System health check & Groq status |
+
+---
+
+### [2026-12-06] — STRELA-Bench Visual Task Factory Pivot (Innodata AI Hackathon 2026 — Track 2)
+* **Feature:** STRELA-Bench Automated Visual Task Factory, 4-Gate Validator, Frontier VLM Evaluator & Next.js `/factory` Dashboard
+* **Scope:**
+  1. **Core Factory (`factory/`):** Implemented `generator.py` (parametric 640x480 wristband renderer across 4 archetypes: `clean_colorimetric`, `amber_lighting_calibration`, `multimodal_statutory_referral`, `quality_tamper_rejection`), `validator.py` (4 deterministic gates + rejection audit log + fault-probe detection), `evaluator.py` (Gemini/OpenAI/Groq vision adapters + `--dry-run` + `vlm_failure_matrix.png`), and `run.py` CLI.
+  2. **FastAPI Demo Endpoints (`backend/routes/factory_demo.py`, `backend/main.py`):** Added `/api/factory/generate`, `/api/factory/batches`, `/api/factory/tasks`, `/api/factory/validate`, `/api/factory/evaluate`, `/api/factory/benchmark`, and mounted `/static/generated_tasks`.
+  3. **Next.js Visual Task Factory UI (`frontend-next/src/app/factory/page.tsx`):** Added Live Factory Control Bar, 4-Archetype Task Gallery + Package Inspector Modal, 4-Gate Validation Audit Panel with Caught/Rejected table, and Recharts Frontier VLM Matrix + Failure Gallery, linked from `PublicNavbar`, `ProtectedNavbar`, and `Footer`.
+  4. **Sample Evidence & Tests:** Generated `generated_tasks/sample_batch_42/` (24 accepted + 1 caught fault probe) and added `tests/test_factory.py` + `tests/conftest.py`.
+* **Verification:** `pytest -v` (48/48 passing) and `npm run build` in `frontend-next/` (12/12 routes passing).

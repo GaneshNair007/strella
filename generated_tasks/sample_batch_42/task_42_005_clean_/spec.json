@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_005_clean_",
+  "batch_seed": 42,
+  "task_seed": 42766,
+  "index": 4,
+  "archetype": "clean_colorimetric",
+  "difficulty": "easy",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1044",
+  "plant_unit": "TANK FARM",
+  "badge_id": "BAND-1044-05",
+  "shift_hours": 8.0,
+  "prior_7day_load": 15.2,
+  "prior_shift_twa": 1.1,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 2.3,
+  "true_tier": "Caution",
+  "patch_rgb": [
+    226,
+    126,
+    67
+  ],
+  "nominal_delta_e": 66.92,
+  "statutory": {
+    "statutory_tier": "TIER 3 (CRITICAL)",
+    "clinical_action": "MANDATORY_OHC_REFERRAL",
+    "twa_low": 2.1,
+    "twa_high": 2.5,
+    "dose_low": 16.6,
+    "dose_high": 20.2,
+    "updated_7day_high": 35.4,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": true
+  },
+  "lighting": {
+    "ambient_profile": "clean_studio_D65",
+    "rgb_gain": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rotation_deg": 0.0,
+    "scale": 1.0,
+    "noise_sigma": 0.0
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      36,
+      24,
+      604,
+      456
+    ],
+    "header_bar": [
+      56,
+      36,
+      584,
+      64
+    ],
+    "sensing_card": [
+      60,
+      74,
+      362,
+      434
+    ],
+    "active_patch_label": [
+      108,
+      82,
+      314,
+      102
+    ],
+    "active_patch": [
+      146,
+      118,
+      276,
+      248
+    ],
+    "reference_bar_title": [
+      76,
+      260,
+      346,
+      278
+    ],
+    "reference_bar": [
+      74,
+      294,
+      348,
+      420
+    ],
+    "worker_card": [
+      376,
+      74,
+      584,
+      434
+    ],
+    "worker_badge_block": [
+      388,
+      86,
+      572,
+      248
+    ],
+    "qr_code": [
+      420,
+      264,
+      540,
+      384
+    ],
+    "patch_c_indicator": [
+      388,
+      402,
+      572,
+      424
+    ]
+  }
+}

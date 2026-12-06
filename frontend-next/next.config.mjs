@@ -12,6 +12,10 @@ const nextConfig = {
         source: "/api/:path*",
         destination: `${backendUrl}/api/:path*`,
       },
+      {
+        source: "/static/generated_tasks/:path*",
+        destination: `${backendUrl}/static/generated_tasks/:path*`,
+      },
     ];
   },
 };

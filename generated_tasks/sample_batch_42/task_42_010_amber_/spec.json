@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_010_amber_",
+  "batch_seed": 42,
+  "task_seed": 43251,
+  "index": 9,
+  "archetype": "amber_lighting_calibration",
+  "difficulty": "hard",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1049",
+  "plant_unit": "SRU",
+  "badge_id": "BAND-1049-05",
+  "shift_hours": 8.0,
+  "prior_7day_load": 11.4,
+  "prior_shift_twa": 1.4,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 5.64,
+  "true_tier": "Critical",
+  "patch_rgb": [
+    204,
+    70,
+    21
+  ],
+  "nominal_delta_e": 87.38,
+  "statutory": {
+    "statutory_tier": "TIER 3 (CRITICAL)",
+    "clinical_action": "MANDATORY_OHC_REFERRAL",
+    "twa_low": 5.1,
+    "twa_high": 6.2,
+    "dose_low": 40.6,
+    "dose_high": 49.6,
+    "updated_7day_high": 61.0,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": true
+  },
+  "lighting": {
+    "ambient_profile": "sodium_vapor_amber_2200K",
+    "rgb_gain": [
+      1.22,
+      0.98,
+      0.62
+    ],
+    "rotation_deg": 2.91,
+    "scale": 0.985,
+    "noise_sigma": 3.75
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      30,
+      13,
+      610,
+      467
+    ],
+    "header_bar": [
+      50,
+      26,
+      571,
+      80
+    ],
+    "sensing_card": [
+      56,
+      75,
+      371,
+      444
+    ],
+    "active_patch_label": [
+      104,
+      85,
+      307,
+      115
+    ],
+    "active_patch": [
+      143,
+      122,
+      277,
+      257
+    ],
+    "reference_bar_title": [
+      81,
+      258,
+      347,
+      290
+    ],
+    "reference_bar": [
+      81,
+      292,
+      357,
+      429
+    ],
+    "worker_card": [
+      367,
+      63,
+      589,
+      428
+    ],
+    "worker_badge_block": [
+      379,
+      76,
+      568,
+      244
+    ],
+    "qr_code": [
+      420,
+      253,
+      544,
+      377
+    ],
+    "patch_c_indicator": [
+      395,
+      387,
+      577,
+      418
+    ]
+  }
+}

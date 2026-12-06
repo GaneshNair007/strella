@@ -17,6 +17,7 @@ export default function ProtectedNavbar() {
   };
 
   const getWorkspaceTitle = () => {
+    if (pathname.startsWith("/factory")) return "STRELA-Bench · Visual Task Factory";
     if (pathname.startsWith("/manager")) return "Shift Manager Workspace";
     if (pathname.startsWith("/control-room")) return "Control Room Overview";
     if (pathname.startsWith("/workers")) return "Worker Dosimetry Dossier";
@@ -58,6 +59,16 @@ export default function ProtectedNavbar() {
           <span>Pipeline</span>
         </Link>
         <span className="text-dark-surface">|</span>
+        <Link
+          href="/factory"
+          className={`text-xs font-semibold px-2.5 py-1.5 rounded transition-colors ${
+            pathname.startsWith("/factory")
+              ? "bg-yellow-golden text-charcoal"
+              : "text-yellow-golden hover:bg-charcoal-card border border-yellow-golden/30"
+          }`}
+        >
+          Visual Task Factory
+        </Link>
         <Link
           href="/manager"
           className={`text-xs font-medium px-2.5 py-1.5 rounded transition-colors ${
@@ -154,6 +165,13 @@ export default function ProtectedNavbar() {
             <GitFork className="w-4 h-4" /> Pipeline
           </Link>
           <div className="border-t border-dark-surface my-1" />
+          <Link
+            href="/factory"
+            onClick={() => setMobileOpen(false)}
+            className="text-sm text-yellow-golden font-semibold py-1"
+          >
+            Visual Task Factory
+          </Link>
           <Link
             href="/manager"
             onClick={() => setMobileOpen(false)}

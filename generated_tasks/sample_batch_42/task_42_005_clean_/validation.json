@@ -1,0 +1,40 @@
+{
+  "task_id": "task_42_005_clean_",
+  "archetype": "clean_colorimetric",
+  "is_fault_probe": false,
+  "status": "ACCEPTED",
+  "passed": true,
+  "rejection_reasons": [],
+  "gates": {
+    "bbox_non_overlap": {
+      "gate": "bbox_non_overlap",
+      "passed": true,
+      "reasons": []
+    },
+    "vision_scanner_physics": {
+      "gate": "vision_scanner_physics",
+      "passed": true,
+      "reasons": [],
+      "telemetry": {
+        "scanner_success": true,
+        "strip_detected": true,
+        "qr_detected": true,
+        "quality_rating": "GOOD",
+        "laplacian_var": 6000.55,
+        "patch_glare_fraction": 0.041,
+        "patch_dark_fraction": 0.0
+      }
+    },
+    "ground_truth_determinism": {
+      "gate": "ground_truth_determinism",
+      "passed": true,
+      "reasons": []
+    },
+    "blind_llm_leakage_filter": {
+      "gate": "blind_llm_leakage_filter",
+      "passed": true,
+      "reasons": [],
+      "probe_mode": "deterministic_lexical_check"
+    }
+  }
+}

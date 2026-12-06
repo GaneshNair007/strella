@@ -1,0 +1,122 @@
+{
+  "task_id": "task_42_014_amber_",
+  "batch_seed": 42,
+  "task_seed": 43639,
+  "index": 13,
+  "archetype": "amber_lighting_calibration",
+  "difficulty": "hard",
+  "is_fault_probe": false,
+  "canvas": {
+    "width": 640,
+    "height": 480
+  },
+  "worker_id": "EMP-1053",
+  "plant_unit": "CDU-2",
+  "badge_id": "BAND-1053-04",
+  "shift_hours": 8.0,
+  "prior_7day_load": 3.1,
+  "prior_shift_twa": 0.8,
+  "patch_b_drift": 0.1,
+  "patch_c_condition": "NORMAL",
+  "true_ppm": 0.35,
+  "true_tier": "Safe",
+  "patch_rgb": [
+    155,
+    107,
+    173
+  ],
+  "nominal_delta_e": 59.44,
+  "statutory": {
+    "statutory_tier": "TIER 1 (NORMAL)",
+    "clinical_action": "NO_REFERRAL",
+    "twa_low": 0.3,
+    "twa_high": 0.4,
+    "dose_low": 2.5,
+    "dose_high": 3.1,
+    "updated_7day_high": 6.2,
+    "confidence": "HIGH",
+    "integrity_warning": null,
+    "uncertainty_margin": 0.1,
+    "is_single_shift_critical": false
+  },
+  "lighting": {
+    "ambient_profile": "sodium_vapor_amber_2200K",
+    "rgb_gain": [
+      1.22,
+      0.98,
+      0.62
+    ],
+    "rotation_deg": 2.83,
+    "scale": 0.975,
+    "noise_sigma": 5.53
+  },
+  "defect": null,
+  "bounding_boxes": {
+    "wristband_frame": [
+      33,
+      16,
+      607,
+      464
+    ],
+    "header_bar": [
+      53,
+      29,
+      569,
+      81
+    ],
+    "sensing_card": [
+      59,
+      76,
+      370,
+      441
+    ],
+    "active_patch_label": [
+      106,
+      86,
+      308,
+      116
+    ],
+    "active_patch": [
+      145,
+      123,
+      278,
+      256
+    ],
+    "reference_bar_title": [
+      83,
+      258,
+      347,
+      289
+    ],
+    "reference_bar": [
+      83,
+      291,
+      356,
+      427
+    ],
+    "worker_card": [
+      367,
+      66,
+      586,
+      426
+    ],
+    "worker_badge_block": [
+      379,
+      78,
+      566,
+      245
+    ],
+    "qr_code": [
+      419,
+      253,
+      541,
+      375
+    ],
+    "patch_c_indicator": [
+      394,
+      386,
+      574,
+      416
+    ]
+  }
+}

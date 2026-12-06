@@ -1,0 +1,81 @@
+{
+  "batch_id": "sample_batch_42",
+  "batch_dir": "generated_tasks\\sample_batch_42",
+  "total_generated": 25,
+  "accepted_count": 24,
+  "rejected_count": 1,
+  "pass_rate_pct": 96.0,
+  "per_gate_summary": {
+    "bbox_non_overlap": {
+      "passed": 24,
+      "failed": 1
+    },
+    "vision_scanner_physics": {
+      "passed": 24,
+      "failed": 1
+    },
+    "ground_truth_determinism": {
+      "passed": 25,
+      "failed": 0
+    },
+    "blind_llm_leakage_filter": {
+      "passed": 25,
+      "failed": 0
+    }
+  },
+  "per_archetype_summary": {
+    "clean_colorimetric": {
+      "accepted": 6,
+      "rejected": 1
+    },
+    "amber_lighting_calibration": {
+      "accepted": 6,
+      "rejected": 0
+    },
+    "multimodal_statutory_referral": {
+      "accepted": 6,
+      "rejected": 0
+    },
+    "quality_tamper_rejection": {
+      "accepted": 6,
+      "rejected": 0
+    }
+  },
+  "accepted_tasks": [
+    "task_42_001_clean_",
+    "task_42_002_amber_",
+    "task_42_003_multim",
+    "task_42_004_qualit",
+    "task_42_005_clean_",
+    "task_42_006_amber_",
+    "task_42_007_multim",
+    "task_42_008_qualit",
+    "task_42_009_clean_",
+    "task_42_010_amber_",
+    "task_42_011_multim",
+    "task_42_012_qualit",
+    "task_42_013_clean_",
+    "task_42_014_amber_",
+    "task_42_015_multim",
+    "task_42_016_qualit",
+    "task_42_017_clean_",
+    "task_42_018_amber_",
+    "task_42_019_multim",
+    "task_42_020_qualit",
+    "task_42_021_clean_",
+    "task_42_022_amber_",
+    "task_42_023_multim",
+    "task_42_024_qualit"
+  ],
+  "rejected_tasks": [
+    {
+      "task_id": "task_42_999_fault_probe",
+      "archetype": "clean_colorimetric",
+      "is_fault_probe": true,
+      "reasons": [
+        "[bbox_non_overlap] active_patch overlaps worker_badge_block",
+        "[vision_scanner_physics] Unexpected occlusion/dark block on Patch A (dark_fraction=0.856)"
+      ]
+    }
+  ]
+}
