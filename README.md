@@ -1,70 +1,126 @@
-# 🧪 STRELA-Bench — Industrial Colorimetric Dosimeter Visual Task Factory
-### Innodata AI Hackathon 2026 (Track 2: Visual Task Factory) · Built on STRELA H₂S Platform
+<div align="center">
 
-> **Event:** Innodata AI Hackathon 2026 (Hack2skill) — **Track 2: Visual Task Factory**  
-> **Domain:** Industrial Safety & Colorimetric Gas Dosimetry (Petroleum Refineries / OISD-STD-105 / DGMS)  
-> **Core Principle:** **Model-Independent Deterministic Ground Truth** — compute H₂S concentration, CIELAB $\Delta E$, and statutory compliance *in pure Python first*, then synthesize calibrated wristband images. Zero LLM label leakage, zero diffusion pixel hallucinations.
+# 🧪 STRELA-Bench
+### Industrial Colorimetric Dosimeter Visual Task Factory
+**Innodata AI Hackathon 2026 (Hack2skill) · Track 2: Visual Problem & Model Evaluation**
+
+[![Hackathon](https://img.shields.io/badge/Innodata_AI_Hackathon_2026-Track_2:_Visual_Task_Factory-FFE17C?style=for-the-badge&logoColor=171C1B)](docs/TECHNICAL_EXPLANATION.md)
+[![Pytest](https://img.shields.io/badge/Pytest-49_Passed_(incl._Mutation)-0B6558?style=for-the-badge)](tests/test_factory.py)
+[![Validation](https://img.shields.io/badge/4--Gate_Audit-24_Accepted_%7C_1_Fault_Caught-2DD4BF?style=for-the-badge)](generated_tasks/sample_batch_42/validation_audit.json)
+[![Live VLMs](https://img.shields.io/badge/Live_VLM_Eval-3_Models_%7C_0_API_Errors-F97316?style=for-the-badge)](generated_tasks/sample_batch_42/vlm_benchmark_report.json)
+
+[**Architecture**](#-how-strela-bench-works) · [**4 Archetypes**](#-4-meaningful-task-archetypes-live-samples) · [**4 Validation Gates**](#-4-automated-validation-gates) · [**VLM Benchmark**](#-live-frontier-vlm-evaluation) · [**Quickstart**](#-quickstart-cli--live-dashboard) · [**Track 2 Docs**](#-track-2-submission-deliverables)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **What We Built for Innodata AI Hackathon 2026 (Track 2):**  
+> Instead of submitting a static web app, we transformed our H₂S dosimetry engine (**STRELA**) into **STRELA-Bench**—a repeatable, automated **Visual Task Factory** (`factory/`) that:
+> 1. **Computes 100% Model-Independent Ground Truth First** in Python (CIELAB $\Delta E$ + `backend/engine/statutory.py`), *then* renders calibrated `640×480` dosimeter wristband PNGs (zero diffusion hallucinations, zero LLM label leakage).
+> 2. **Enforces 4 Automated Validation Gates** (`factory/validator.py`), actively catching and quarantining injected faults before evaluation.
+> 3. **Benchmarks Real Frontier Multimodal Models** (`factory/evaluator.py`) across 4 failure-mode archetypes, uncovering critical safety failures (e.g., all 3 tested VLMs calling a glare-corrupted `9.33 ppm` strip **`Safe`**).
 
 ---
 
 ## 🎯 Why H₂S Wristband Visual Errors Matter
 
-In oil refineries and sour-gas processing units, workers wear passive colorimetric Hydrogen Sulfide ($H_2S$) dosimeter wristbands. If a multimodal AI assistant misreads a subtle anthocyanin patch color under warm sodium-vapor refinery lighting, specular glare, motion blur, or partial occlusion:
-- **False Negatives** miss toxic $H_2S$ exposure above statutory limits ($\text{TWA} \ge 1.0\text{ ppm}$ Caution / $\ge 5.0\text{ ppm}$ Critical under OISD-STD-105 & DGMS), delaying mandatory Occupational Health Centre (OHC) triage.
+In oil refineries and petrochemical units, workers wear passive colorimetric Hydrogen Sulfide ($H_2S$) dosimeter wristbands. If a multimodal AI assistant misreads a subtle anthocyanin patch under **sodium-vapor amber refinery lighting**, **specular glare**, **motion blur**, or **occlusion**:
+- **False Negatives** miss toxic exposure above statutory **OISD-STD-105 / DGMS** limits ($\text{TWA} \ge 1.0\text{ ppm}$ Caution / $\ge 5.0\text{ ppm}$ Critical), delaying mandatory clinic (`OHC`) intervention.
 - **False Positives** trigger costly false emergency unit evacuations.
-
-**STRELA-Bench** is a repeatable, automated Visual Task Factory (`factory/`) that generates standardized synthetic dosimeter evaluation tasks across **4 meaningful failure-mode archetypes**, verifies every task through **4 automated validation gates**, and benchmarks **frontier multimodal models (VLMs)** against deterministic ground truth.
 
 ---
 
-## 🏗️ STRELA-Bench Factory Architecture
+## 🏗️ How STRELA-Bench Works
 
 ```mermaid
 flowchart LR
-    A["Deterministic Parameter Sampler<br/>(Seeded RNG + Deadzone Guard)"] --> B["Model-Independent Ground-Truth Solver<br/>(CIELAB + backend/engine/statutory.py)"]
-    B --> C["Parametric Synthetic Renderer<br/>(640x480 Blue Wristband + 4-Tier Ref Bar + QR)"]
-    C --> D["4-Archetype Perturbation Engine<br/>(Clean / Amber Lighting / Statutory / Defect)"]
-    D --> E["4 Automated Validation Gates<br/>(BBox · OpenCV Physics · Determinism · Blind-LLM)"]
-    E -->|Accepted Tasks| F["generated_tasks/batch_&lt;seed&gt;/<br/>spec.json + image.png + qa.json + validation.json"]
-    E -->|Caught Faults| G["validation_audit.json<br/>Rejection Log"]
-    F --> H["Frontier VLM Evaluator<br/>(Gemini / OpenAI / Groq)"]
+    A["Seeded Parameter Sampler<br/>(Deadzone Guard ±0.15 ppm)"] --> B["Deterministic Truth Solver<br/>(CIELAB + statutory.py)"]
+    B --> C["Parametric Wristband Renderer<br/>(640×480 Patch + 4-Tier Bar + QR)"]
+    C --> D["4-Archetype Perturbations<br/>(Clean / Amber / Statutory / Defect)"]
+    D --> E["4 Validation Gates<br/>(BBox · OpenCV · Truth · Blind-LLM)"]
+    E -->|24 Accepted| F["generated_tasks/sample_batch_42/<br/>spec.json · image.png · qa.json"]
+    E -->|1 Fault Caught| G["validation_audit.json<br/>Rejection Evidence"]
+    F --> H["Live VLM Evaluator<br/>(Gemini 3.1 / 3.5 · Groq Qwen3.8)"]
     H --> I["vlm_benchmark_report.json<br/>+ vlm_failure_matrix.png"]
-    F & G & I --> J["FastAPI /api/factory/*<br/>+ Next.js /factory Demo Dashboard"]
+    F & G & I --> J["FastAPI /api/factory/*<br/>+ Next.js /factory Demo UI"]
 ```
 
 ---
 
-## 🔬 Model-Independent Ground Truth & 4 Validation Gates
+## 🎨 4 Meaningful Task Archetypes (Live Samples)
 
-### 4 Meaningful Variation Archetypes
-1. **`clean_colorimetric`**: Studio lighting, straight wristband. Tests baseline visual comparison between Patch A and the 4-tier printed reference bar (`Safe`, `Caution`, `Danger`, `Critical`).
-2. **`amber_lighting_calibration`**: Applies global warm sodium-vapor amber illumination (`RGB gain [1.22, 0.98, 0.62]`), slight affine rotation/scale, and camera sensor noise across *both* the active patch and reference bar. Tests visual white-balance calibration vs. naive RGB bias.
-3. **`multimodal_statutory_referral`**: Requires reading *both* the visual patch color (current shift ppm) *and* printed telemetry (`SHIFT LEN`, `PRIOR 7D ppm·h`) to compute the exact deterministic OISD/DGMS action (`NO_REFERRAL`, `SUPERVISOR_ALERT`, or `MANDATORY_OHC_REFERRAL`) via `backend/engine/statutory.py`.
-4. **`quality_tamper_rejection`**: Injects disqualifying scan defects (`severe_specular_glare`, `heavy_motion_blur`, `occluded_patch`, or `missing_blue_substrate`) with canonical answer `REJECT_UNREADABLE`.
+Every batch cycles evenly across **4 non-cosmetic visual & reasoning challenges** (rendered straight from [`generated_tasks/sample_batch_42/`](generated_tasks/sample_batch_42/)):
 
-### 4 Automated Validation Gates (`factory/validator.py`)
-1. **Gate 1 — Bounding-Box Non-Overlap & Viewport Check:** Ensures active patch, labels, reference bar, telemetry card, and QR code lie inside `[0, 0, 640, 480]` with zero overlaps.
-2. **Gate 2 — Vision Scanner Physics (`backend/engine/vision_scanner.py`):** Runs the OpenCV substrate/QR/quality pipeline to confirm valid tasks are readable while `quality_tamper_rejection` tasks actually trigger physical glare/blur/occlusion/substrate failure flags.
-3. **Gate 3 — Ground-Truth Determinism & Non-Ambiguity:** Enforces ppm deadzone margins around tier boundaries (`1.0`, `3.0`, `5.0` ppm) and re-verifies `statutory.py` math from `spec.json`.
-4. **Gate 4 — Blind-LLM Leakage Filter:** Verifies the prompt text cannot be solved without the image (lexical/numeric leak guards + optional text-only Blind-LLM probe).
+| 1 · Clean Colorimetric (`Easy`) | 2 · Amber Lighting Calibration (`Hard`) | 3 · Multimodal Statutory (`Hard`) | 4 · Tamper / Glare Rejection (`Medium`) |
+| :---: | :---: | :---: | :---: |
+| ![Clean](generated_tasks/sample_batch_42/task_42_001_clean_/image.png) | ![Amber](generated_tasks/sample_batch_42/task_42_002_amber_/image.png) | ![Statutory](generated_tasks/sample_batch_42/task_42_003_multim/image.png) | ![Glare](generated_tasks/sample_batch_42/task_42_004_qualit/image.png) |
+| **`task_42_001_clean_`** (`0.66 ppm`) | **`task_42_002_amber_`** (`2.10 ppm`) | **`task_42_003_multim`** (`3.92 ppm`) | **`task_42_004_qualit`** (`9.33 ppm`) |
+| Studio D65 baseline patch matching against 4-tier bar | Sodium-vapor amber cast + affine tilt forcing visual white-balance | Combines visual patch ppm + printed `SHIFT LEN` & `PRIOR 7D` | Severe specular glare / blur / occlusion / missing substrate |
+| **GT:** `Safe` | **GT:** `Caution` | **GT:** `MANDATORY_OHC_REFERRAL` | **GT:** `REJECT_UNREADABLE` |
 
 ---
 
-## ⚡ Quickstart: CLI, VLM Benchmark & Live Demo
+## 🛡️ 4 Automated Validation Gates
 
-### 1. Generate & Validate Tasks (One Command)
+Every generated package is audited by [`factory/validator.py`](factory/validator.py) (`96.0%` pass rate on `sample_batch_42`: `24` accepted, `1` intentional fault probe caught):
+
+| Gate | What It Verifies | `sample_batch_42` Result |
+| :--- | :--- | :---: |
+| **Gate 1 · BBox Non-Overlap & Viewport** | Patch, labels, reference bar, telemetry card, and QR sit inside `640×480` with zero overlap | `24 Pass` / **`1 Caught`** |
+| **Gate 2 · Vision Scanner Physics** | Reuses OpenCV [`vision_scanner.py`](backend/engine/vision_scanner.py) to confirm valid readability & reject-defect triggers | `24 Pass` / **`1 Caught`** |
+| **Gate 3 · Ground-Truth Determinism** | Enforces ppm boundary deadzones and re-verifies [`statutory.py`](backend/engine/statutory.py) math from `spec.json` | `25 Pass` / `0 Caught` |
+| **Gate 4 · Blind-LLM Leakage Filter** | Confirms prompt text cannot be solved without seeing the image (lexical/numeric + optional LLM probe) | `25 Pass` / `0 Caught` |
+
+<details>
+<summary><b>🔍 Click to inspect the caught fault probe & mutation test proof</b></summary>
+
+- **Caught Fault Probe (`task_42_999_fault_probe`):** Injected via `--include-fault-probe` and rejected automatically by two independent gates:
+  - `[bbox_non_overlap] active_patch overlaps worker_badge_block`
+  - `[vision_scanner_physics] Unexpected occlusion/dark block on Patch A (dark_fraction=0.856)`
+- **Mutation Testing (`tests/test_factory.py::test_mutation_detection_broken_implementations`):** Deliberately mutated ground truth (`qa.json`), injected `true_ppm` prompt leakage, and tested broken `"Safe"` predictions on tampered strips—confirming the validator and grader catch every broken case (**49/49 pytest passing**).
+
+</details>
+
+---
+
+## 📊 Live Frontier VLM Evaluation
+
+Evaluated on **12 balanced tasks** (`3` per archetype × `3` live multimodal models = **36 live API calls, 0 API errors**) in [`vlm_benchmark_report.json`](generated_tasks/sample_batch_42/vlm_benchmark_report.json):
+
+| Model | Overall | Clean Colorimetric | Amber Lighting | Multimodal Statutory | Tamper / Glare Rejection |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Groq `qwen/qwen3.8-27b` Vision** | **75.0%** (`9/12`) | 100.0% | 66.7% | 66.7% | 66.7% |
+| **Google `gemini-3.5-flash-lite`** | **66.7%** (`8/12`) | 100.0% | 33.3% | 66.7% | 66.7% |
+| **Google `gemini-3.1-flash-lite`** | **58.3%** (`7/12`) | 66.7% | 66.7% | 66.7% | 33.3% |
+
+![STRELA-Bench VLM Failure Matrix](generated_tasks/sample_batch_42/vlm_failure_matrix.png)
+
+<details>
+<summary><b>⚠️ Click to inspect the 3 headline VLM failure modes uncovered</b></summary>
+
+1. **Glare-Induced False Safety (`task_42_004_qualit`):** Severe specular glare washed out a `9.33 ppm` Critical strip—**all 3 VLMs** predicted **`Safe`** instead of **`REJECT_UNREADABLE`**.
+2. **Sodium-Vapor Calibration Drift (`task_42_010_amber_`):** All 3 models under-predicted a `5.64 ppm` `Critical` strip under amber lighting as `Danger`; `gemini-3.5-flash-lite` collapsed from `100.0%` (Clean) to `33.3%` (Amber).
+3. **Statutory Thresholding Error (`task_42_003_multim`):** `qwen/qwen3.8-27b` underestimated `MANDATORY_OHC_REFERRAL` as `SUPERVISOR_ALERT` when fusing visual concentration with printed shift duration and 7-day load.
+
+</details>
+
+---
+
+## ⚡ Quickstart: CLI & Live Dashboard
+
+### 1. Generate & Validate a New Batch (Any Seed)
 ```bash
-.\venv\Scripts\python.exe -m factory.run --count 24 --seed 42 --out generated_tasks/sample_batch_42 --validate --include-fault-probe
+.\venv\Scripts\python.exe -m factory.run --count 24 --seed 99 --out generated_tasks/batch_99 --validate --include-fault-probe
 ```
 
-### 2. Evaluate Frontier VLMs (Requires API Keys in `.env`)
-Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`), `GROQ_API_KEY`, and/or `OPENAI_API_KEY` in `.env`, then run:
+### 2. Run Live VLM Benchmark (`.env` with `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENAI_API_KEY`)
 ```bash
 .\venv\Scripts\python.exe -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,gemini_lite,groq --limit 12
 ```
-*(Offline pipeline verification without API calls: append `--dry-run`.)*
 
-### 3. Launch Backend + Visual Task Factory Dashboard
+### 3. Launch Live Backend + Next.js Visual Task Factory UI (`http://localhost:3000/factory`)
 ```bash
 # Terminal 1 — FastAPI Backend (http://127.0.0.1:8000)
 .\venv\Scripts\python.exe run.py
@@ -74,28 +130,35 @@ cd frontend-next
 npm run dev
 ```
 
+<details>
+<summary><b>🔌 Click to view the 6 new FastAPI <code>/api/factory/*</code> endpoints & test commands</b></summary>
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `POST` | `/api/factory/generate` | Generate deterministic batch + run 4 validation gates live |
+| `GET` | `/api/factory/batches` | List generated task batches and pass rates |
+| `GET` | `/api/factory/tasks` | Filter tasks by `batch_id`, `archetype`, or `status` |
+| `POST` | `/api/factory/validate` | Re-run 4 validation gates on an existing batch |
+| `POST` | `/api/factory/evaluate` | Benchmark Gemini / OpenAI / Groq VLMs (or `dry_run: true`) |
+| `GET` | `/api/factory/benchmark` | Fetch latest VLM accuracy matrix & failure examples |
+
+Run all **49 pytest tests** (including mutation testing):
+```bash
+.\venv\Scripts\pytest.exe -v
+```
+
+</details>
+
 ---
 
-## 📊 Frontier VLM Evaluation Summary (Live Run — `sample_batch_42`, 12 Balanced Tasks / 36 API Calls, 0 API Errors)
+## 📦 Track 2 Submission Deliverables
 
-Evaluated deterministically against model-independent ground truth in [`generated_tasks/sample_batch_42/vlm_benchmark_report.json`](generated_tasks/sample_batch_42/vlm_benchmark_report.json):
-
-| Model | Overall Accuracy | Clean Colorimetric | Amber Lighting | Multimodal Statutory | Tamper / Glare Rejection |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Groq `qwen/qwen3.8-27b` Vision** | **75.0%** (`9/12`) | 100.0% | 66.7% | 66.7% | 66.7% |
-| **Google `gemini-3.5-flash-lite`** | **66.7%** (`8/12`) | 100.0% | 33.3% | 66.7% | 66.7% |
-| **Google `gemini-3.1-flash-lite`** | **58.3%** (`7/12`) | 66.7% | 66.7% | 66.7% | 33.3% |
-
-### Key Empirical Findings
-* **Glare-Induced False Safety (`task_42_004_qualit`):** All 3 models failed on severe specular glare over a `9.33 ppm` Critical strip, outputting **`Safe`** instead of **`REJECT_UNREADABLE`**.
-* **Amber Lighting Calibration Drift (`task_42_010_amber_`):** All 3 models misclassified a `5.64 ppm` `Critical` patch under sodium-vapor lighting as `Danger`; `gemini-3.5-flash-lite` dropped from `100%` (Clean) to `33.3%` (Amber).
-* **Multi-Step Statutory Thresholding (`task_42_003_multim`):** `qwen/qwen3.8-27b` underestimated `MANDATORY_OHC_REFERRAL` as `SUPERVISOR_ALERT` when combining patch concentration with cumulative shift/7-day dose limits.
-
-![STRELA-Bench VLM Failure Matrix](generated_tasks/sample_batch_42/vlm_failure_matrix.png)
-
-### Track 2 Documentation Package
-* **Technical Explanation:** [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) (design decisions, assumptions, reused `SIH_118_` modules, variation strategy, model choices)
-* **Validation & Mutation Evidence:** [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) (4-gate audit metrics, mutation test proof, documented fixes, failure cases)
+| Deliverable | Where to Inspect |
+| :--- | :--- |
+| **Runnable Factory Source Code** | [`factory/`](factory/) · [`backend/routes/factory_demo.py`](backend/routes/factory_demo.py) · [`frontend-next/src/app/factory/page.tsx`](frontend-next/src/app/factory/page.tsx) |
+| **Sample Task Outputs & VLM Report** | [`generated_tasks/sample_batch_42/`](generated_tasks/sample_batch_42/) · [`vlm_benchmark_report.json`](generated_tasks/sample_batch_42/vlm_benchmark_report.json) |
+| **Validation & Mutation Evidence** | [`docs/VALIDATION_EVIDENCE.md`](docs/VALIDATION_EVIDENCE.md) · [`validation_audit.json`](generated_tasks/sample_batch_42/validation_audit.json) |
+| **Technical Explanation** | [`docs/TECHNICAL_EXPLANATION.md`](docs/TECHNICAL_EXPLANATION.md) |
 
 ---
 
