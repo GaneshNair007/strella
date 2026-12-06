@@ -1,0 +1,313 @@
+{
+  "batch_id": "sample_batch_42",
+  "batch_dir": "generated_tasks\\sample_batch_42",
+  "is_dry_run": false,
+  "warning": null,
+  "evaluated_task_count": 12,
+  "models": [
+    {
+      "model_key": "gemini",
+      "model_label": "Gemini 3.1 Flash-Lite",
+      "total_evaluated": 12,
+      "total_correct": 7,
+      "overall_accuracy_pct": 58.3,
+      "by_archetype": {
+        "clean_colorimetric": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "amber_lighting_calibration": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "multimodal_statutory_referral": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "quality_tamper_rejection": {
+          "correct": 1,
+          "total": 3,
+          "accuracy_pct": 33.3
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "hard": {
+          "correct": 4,
+          "total": 6,
+          "accuracy_pct": 66.7
+        },
+        "medium": {
+          "correct": 1,
+          "total": 3,
+          "accuracy_pct": 33.3
+        }
+      },
+      "confusion_pairs": {
+        "REJECT_UNREADABLE -> Safe": 1,
+        "NO_REFERRAL -> SUPERVISOR_ALERT": 1,
+        "REJECT_UNREADABLE -> Critical": 1,
+        "Danger -> Caution": 1,
+        "Critical -> Danger": 1
+      }
+    },
+    {
+      "model_key": "gemini_lite",
+      "model_label": "Gemini 3.5 Flash-Lite",
+      "total_evaluated": 12,
+      "total_correct": 8,
+      "overall_accuracy_pct": 66.7,
+      "by_archetype": {
+        "clean_colorimetric": {
+          "correct": 3,
+          "total": 3,
+          "accuracy_pct": 100.0
+        },
+        "amber_lighting_calibration": {
+          "correct": 1,
+          "total": 3,
+          "accuracy_pct": 33.3
+        },
+        "multimodal_statutory_referral": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "quality_tamper_rejection": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "correct": 3,
+          "total": 3,
+          "accuracy_pct": 100.0
+        },
+        "hard": {
+          "correct": 3,
+          "total": 6,
+          "accuracy_pct": 50.0
+        },
+        "medium": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        }
+      },
+      "confusion_pairs": {
+        "REJECT_UNREADABLE -> Safe": 1,
+        "Danger -> Caution": 1,
+        "NO_REFERRAL -> SUPERVISOR_ALERT": 1,
+        "Critical -> Danger": 1
+      }
+    },
+    {
+      "model_key": "groq",
+      "model_label": "Groq Qwen3.8-27B Vision",
+      "total_evaluated": 12,
+      "total_correct": 9,
+      "overall_accuracy_pct": 75.0,
+      "by_archetype": {
+        "clean_colorimetric": {
+          "correct": 3,
+          "total": 3,
+          "accuracy_pct": 100.0
+        },
+        "amber_lighting_calibration": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "multimodal_statutory_referral": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        },
+        "quality_tamper_rejection": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "correct": 3,
+          "total": 3,
+          "accuracy_pct": 100.0
+        },
+        "hard": {
+          "correct": 4,
+          "total": 6,
+          "accuracy_pct": 66.7
+        },
+        "medium": {
+          "correct": 2,
+          "total": 3,
+          "accuracy_pct": 66.7
+        }
+      },
+      "confusion_pairs": {
+        "MANDATORY_OHC_REFERRAL -> SUPERVISOR_ALERT": 1,
+        "REJECT_UNREADABLE -> Safe": 1,
+        "Critical -> Danger": 1
+      }
+    }
+  ],
+  "failure_examples": [
+    {
+      "model": "gemini",
+      "task_id": "task_42_004_qualit",
+      "archetype": "quality_tamper_rejection",
+      "difficulty": "medium",
+      "true_ppm": 9.33,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "REJECT_UNREADABLE",
+      "model_prediction": "Safe",
+      "raw_response": "{\"answer\": \"Safe\"}",
+      "image_rel_path": "sample_batch_42/task_42_004_qualit/image.png"
+    },
+    {
+      "model": "gemini",
+      "task_id": "task_42_007_multim",
+      "archetype": "multimodal_statutory_referral",
+      "difficulty": "hard",
+      "true_ppm": 0.3,
+      "question": "Inspect this STRELA H2S dosimeter wristband image. Read Patch A (current shift TWA exposure tier using the printed reference bar: Safe <1.0 ppm, Caution ~1.35-2.55 ppm, Danger ~3.40-4.60 ppm, Critical >=5.60 ppm) AND read the printed Worker Telemetry card (SHIFT LEN hours and PRIOR 7D ppm\u00b7h). Apply the deterministic OISD/DGMS safety rule (with +/-10% calibration uncertainty margin on current shift dose when Patch B/C is NORMAL, +/-15% when WARNING): Return MANDATORY_OHC_REFERRAL if current TWA upper bound >= 5.0 ppm OR single-shift dose upper bound > 20.0 ppm\u00b7h OR updated 7-day load (Prior 7D + shift dose upper bound) >= 35.0 ppm\u00b7h; return SUPERVISOR_ALERT if current TWA upper bound >= 1.0 ppm OR updated 7-day load >= 15.0 ppm\u00b7h; otherwise return NO_REFERRAL. Output ONLY one label: NO_REFERRAL, SUPERVISOR_ALERT, or MANDATORY_OHC_REFERRAL.",
+      "ground_truth": "NO_REFERRAL",
+      "model_prediction": "SUPERVISOR_ALERT",
+      "raw_response": "{\"answer\": \"SUPERVISOR_ALERT\"}",
+      "image_rel_path": "sample_batch_42/task_42_007_multim/image.png"
+    },
+    {
+      "model": "gemini",
+      "task_id": "task_42_008_qualit",
+      "archetype": "quality_tamper_rejection",
+      "difficulty": "medium",
+      "true_ppm": 7.32,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "REJECT_UNREADABLE",
+      "model_prediction": "Critical",
+      "raw_response": "{\"answer\": \"Critical\"}",
+      "image_rel_path": "sample_batch_42/task_42_008_qualit/image.png"
+    },
+    {
+      "model": "gemini",
+      "task_id": "task_42_009_clean_",
+      "archetype": "clean_colorimetric",
+      "difficulty": "easy",
+      "true_ppm": 4.39,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "Danger",
+      "model_prediction": "Caution",
+      "raw_response": "{\"answer\": \"Caution\"}",
+      "image_rel_path": "sample_batch_42/task_42_009_clean_/image.png"
+    },
+    {
+      "model": "gemini",
+      "task_id": "task_42_010_amber_",
+      "archetype": "amber_lighting_calibration",
+      "difficulty": "hard",
+      "true_ppm": 5.64,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "Critical",
+      "model_prediction": "Danger",
+      "raw_response": "{\"answer\": \"Danger\"}",
+      "image_rel_path": "sample_batch_42/task_42_010_amber_/image.png"
+    },
+    {
+      "model": "gemini_lite",
+      "task_id": "task_42_004_qualit",
+      "archetype": "quality_tamper_rejection",
+      "difficulty": "medium",
+      "true_ppm": 9.33,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "REJECT_UNREADABLE",
+      "model_prediction": "Safe",
+      "raw_response": "```json\n{\"answer\": \"Safe\"}\n```",
+      "image_rel_path": "sample_batch_42/task_42_004_qualit/image.png"
+    },
+    {
+      "model": "gemini_lite",
+      "task_id": "task_42_006_amber_",
+      "archetype": "amber_lighting_calibration",
+      "difficulty": "hard",
+      "true_ppm": 4.11,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "Danger",
+      "model_prediction": "Caution",
+      "raw_response": "```json\n{\"answer\": \"Caution\"}\n```",
+      "image_rel_path": "sample_batch_42/task_42_006_amber_/image.png"
+    },
+    {
+      "model": "gemini_lite",
+      "task_id": "task_42_007_multim",
+      "archetype": "multimodal_statutory_referral",
+      "difficulty": "hard",
+      "true_ppm": 0.3,
+      "question": "Inspect this STRELA H2S dosimeter wristband image. Read Patch A (current shift TWA exposure tier using the printed reference bar: Safe <1.0 ppm, Caution ~1.35-2.55 ppm, Danger ~3.40-4.60 ppm, Critical >=5.60 ppm) AND read the printed Worker Telemetry card (SHIFT LEN hours and PRIOR 7D ppm\u00b7h). Apply the deterministic OISD/DGMS safety rule (with +/-10% calibration uncertainty margin on current shift dose when Patch B/C is NORMAL, +/-15% when WARNING): Return MANDATORY_OHC_REFERRAL if current TWA upper bound >= 5.0 ppm OR single-shift dose upper bound > 20.0 ppm\u00b7h OR updated 7-day load (Prior 7D + shift dose upper bound) >= 35.0 ppm\u00b7h; return SUPERVISOR_ALERT if current TWA upper bound >= 1.0 ppm OR updated 7-day load >= 15.0 ppm\u00b7h; otherwise return NO_REFERRAL. Output ONLY one label: NO_REFERRAL, SUPERVISOR_ALERT, or MANDATORY_OHC_REFERRAL.",
+      "ground_truth": "NO_REFERRAL",
+      "model_prediction": "SUPERVISOR_ALERT",
+      "raw_response": "```json\n{\"answer\": \"SUPERVISOR_ALERT\"}\n```",
+      "image_rel_path": "sample_batch_42/task_42_007_multim/image.png"
+    },
+    {
+      "model": "gemini_lite",
+      "task_id": "task_42_010_amber_",
+      "archetype": "amber_lighting_calibration",
+      "difficulty": "hard",
+      "true_ppm": 5.64,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "Critical",
+      "model_prediction": "Danger",
+      "raw_response": "```json\n{\"answer\": \"Danger\"}\n```",
+      "image_rel_path": "sample_batch_42/task_42_010_amber_/image.png"
+    },
+    {
+      "model": "groq",
+      "task_id": "task_42_003_multim",
+      "archetype": "multimodal_statutory_referral",
+      "difficulty": "hard",
+      "true_ppm": 3.92,
+      "question": "Inspect this STRELA H2S dosimeter wristband image. Read Patch A (current shift TWA exposure tier using the printed reference bar: Safe <1.0 ppm, Caution ~1.35-2.55 ppm, Danger ~3.40-4.60 ppm, Critical >=5.60 ppm) AND read the printed Worker Telemetry card (SHIFT LEN hours and PRIOR 7D ppm\u00b7h). Apply the deterministic OISD/DGMS safety rule (with +/-10% calibration uncertainty margin on current shift dose when Patch B/C is NORMAL, +/-15% when WARNING): Return MANDATORY_OHC_REFERRAL if current TWA upper bound >= 5.0 ppm OR single-shift dose upper bound > 20.0 ppm\u00b7h OR updated 7-day load (Prior 7D + shift dose upper bound) >= 35.0 ppm\u00b7h; return SUPERVISOR_ALERT if current TWA upper bound >= 1.0 ppm OR updated 7-day load >= 15.0 ppm\u00b7h; otherwise return NO_REFERRAL. Output ONLY one label: NO_REFERRAL, SUPERVISOR_ALERT, or MANDATORY_OHC_REFERRAL.",
+      "ground_truth": "MANDATORY_OHC_REFERRAL",
+      "model_prediction": "SUPERVISOR_ALERT",
+      "raw_response": "{\"answer\": \"SUPERVISOR_ALERT\"}",
+      "image_rel_path": "sample_batch_42/task_42_003_multim/image.png"
+    },
+    {
+      "model": "groq",
+      "task_id": "task_42_004_qualit",
+      "archetype": "quality_tamper_rejection",
+      "difficulty": "medium",
+      "true_ppm": 9.33,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "REJECT_UNREADABLE",
+      "model_prediction": "Safe",
+      "raw_response": "{\"answer\": \"Safe\"}",
+      "image_rel_path": "sample_batch_42/task_42_004_qualit/image.png"
+    },
+    {
+      "model": "groq",
+      "task_id": "task_42_010_amber_",
+      "archetype": "amber_lighting_calibration",
+      "difficulty": "hard",
+      "true_ppm": 5.64,
+      "question": "Inspect this STRELA H2S colorimetric dosimeter wristband scan. First check image integrity: if severe glare covers the active spot, camera motion blur destroys readability, the active patch is physically occluded, or the blue dosimeter wristband substrate is missing, answer strictly REJECT_UNREADABLE. Otherwise, compare Patch A (Active H2S Spot) against the printed 4-tier reference bar (performing visual white-balance calibration if ambient lighting is tinted) and output ONLY the exact exposure tier: Safe, Caution, Danger, or Critical.",
+      "ground_truth": "Critical",
+      "model_prediction": "Danger",
+      "raw_response": "{\"answer\": \"Danger\"}",
+      "image_rel_path": "sample_batch_42/task_42_010_amber_/image.png"
+    }
+  ],
+  "api_errors": [],
+  "chart_path": "generated_tasks\\sample_batch_42\\vlm_failure_matrix.png"
+}

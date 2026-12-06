@@ -58,9 +58,9 @@ flowchart LR
 ```
 
 ### 2. Evaluate Frontier VLMs (Requires API Keys in `.env`)
-Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`), `OPENAI_API_KEY`, and/or `GROQ_API_KEY` in `.env`, then run:
+Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`), `GROQ_API_KEY`, and/or `OPENAI_API_KEY` in `.env`, then run:
 ```bash
-.\venv\Scripts\python.exe -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,openai
+.\venv\Scripts\python.exe -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,gemini_lite,groq --limit 12
 ```
 *(Offline pipeline verification without API calls: append `--dry-run`.)*
 
@@ -76,15 +76,22 @@ npm run dev
 
 ---
 
-## 📊 Frontier VLM Evaluation Summary
+## 📊 Frontier VLM Evaluation Summary (Live Run — `sample_batch_42`, 12 Balanced Tasks / 36 API Calls, 0 API Errors)
 
-> **Status:** `generated_tasks/sample_batch_42` is committed with `validation_audit.json` (24 accepted tasks + 1 intentionally injected fault probe caught and rejected). Run `python -m factory.evaluator --batch generated_tasks/sample_batch_42 --models gemini,openai` with live API keys in `.env` to populate real frontier model numbers below (we never fabricate benchmark metrics).
+Evaluated deterministically against model-independent ground truth in [`generated_tasks/sample_batch_42/vlm_benchmark_report.json`](generated_tasks/sample_batch_42/vlm_benchmark_report.json):
 
 | Model | Overall Accuracy | Clean Colorimetric | Amber Lighting | Multimodal Statutory | Tamper / Glare Rejection |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Google Gemini (`gemini-2.5-flash`)** | *Run evaluator with `GEMINI_API_KEY`* | — | — | — | — |
-| **OpenAI (`gpt-4o-mini`)** | *Run evaluator with `OPENAI_API_KEY`* | — | — | — | — |
-| **Groq Vision (`llama-4-scout-17b`)** | *Run evaluator with `GROQ_API_KEY`* | — | — | — | — |
+| **Groq `qwen/qwen3.8-27b` Vision** | **75.0%** (`9/12`) | 100.0% | 66.7% | 66.7% | 66.7% |
+| **Google `gemini-3.5-flash-lite`** | **66.7%** (`8/12`) | 100.0% | 33.3% | 66.7% | 66.7% |
+| **Google `gemini-3.1-flash-lite`** | **58.3%** (`7/12`) | 66.7% | 66.7% | 66.7% | 33.3% |
+
+### Key Empirical Findings
+* **Glare-Induced False Safety (`task_42_004_qualit`):** All 3 models failed on severe specular glare over a `9.33 ppm` Critical strip, outputting **`Safe`** instead of **`REJECT_UNREADABLE`**.
+* **Amber Lighting Calibration Drift (`task_42_010_amber_`):** All 3 models misclassified a `5.64 ppm` `Critical` patch under sodium-vapor lighting as `Danger`; `gemini-3.5-flash-lite` dropped from `100%` (Clean) to `33.3%` (Amber).
+* **Multi-Step Statutory Thresholding (`task_42_003_multim`):** `qwen/qwen3.8-27b` underestimated `MANDATORY_OHC_REFERRAL` as `SUPERVISOR_ALERT` when combining patch concentration with cumulative shift/7-day dose limits.
+
+![STRELA-Bench VLM Failure Matrix](generated_tasks/sample_batch_42/vlm_failure_matrix.png)
 
 ---
 

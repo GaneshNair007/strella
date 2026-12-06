@@ -120,7 +120,7 @@ export default function VisualTaskFactoryPage() {
 
   // VLM benchmark state
   const [benchmark, setBenchmark] = useState<Record<string, any> | null>(null);
-  const [selectedModels, setSelectedModels] = useState<string[]>(["gemini", "openai"]);
+  const [selectedModels, setSelectedModels] = useState<string[]>(["gemini", "gemini_lite", "groq"]);
   const [evalLimit, setEvalLimit] = useState<number>(8);
 
   // Loading & error states
@@ -648,15 +648,20 @@ export default function VisualTaskFactoryPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2 bg-charcoal-card px-3 py-1.5 rounded-xl border border-dark-surface">
-                  {["gemini", "openai", "groq"].map((mk) => (
-                    <label key={mk} className="flex items-center gap-1.5 text-xs text-white cursor-pointer">
+                  {[
+                    { key: "gemini", label: "Gemini" },
+                    { key: "gemini_lite", label: "Gemini Lite" },
+                    { key: "groq", label: "Groq" },
+                    { key: "openai", label: "OpenAI" },
+                  ].map((m) => (
+                    <label key={m.key} className="flex items-center gap-1.5 text-xs text-white cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={selectedModels.includes(mk)}
-                        onChange={() => toggleModel(mk)}
+                        checked={selectedModels.includes(m.key)}
+                        onChange={() => toggleModel(m.key)}
                         className="accent-yellow-golden"
                       />
-                      <span className="uppercase font-mono">{mk}</span>
+                      <span className="uppercase font-mono">{m.label}</span>
                     </label>
                   ))}
                 </div>

@@ -15,6 +15,8 @@ import base64
 import json
 import os
 import re
+import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -67,6 +69,8 @@ def extract_canonical_answer(raw_response: str, allowed_choices: List[str]) -> s
     Normalizes free-form VLM output (plain text, markdown, or JSON) to a canonical answer label.
     """
     text = (raw_response or "").strip()
+    # Strip <think>...</think> reasoning blocks if emitted by reasoning VLMs
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE).strip()
     if not text:
         return "EMPTY_RESPONSE"
 
@@ -81,6 +85,18 @@ def extract_canonical_answer(raw_response: str, allowed_choices: List[str]) -> s
                     break
         except Exception:
             pass
+
+    # Check first heading / bold standalone answer (prevents markdown comparison tables below from overriding top answer)
+    first_lines = "\n".join(text.splitlines()[:3])
+    bold_or_head = re.findall(r"(?:\*\*|##\s*[^\w]*)([A-Za-z_ ]{3,30})(?:\*\*|$)", first_lines)
+    for cand in bold_or_head:
+        cand_clean = cand.strip().upper()
+        for choice in allowed_choices:
+            if cand_clean == choice.upper():
+                return choice
+        combined_map_head = {**CANONICAL_ACTION_MAP, **CANONICAL_TIER_MAP}
+        if cand_clean in combined_map_head and combined_map_head[cand_clean] in allowed_choices:
+            return combined_map_head[cand_clean]
 
     cleaned = re.sub(r"[`*\"']", "", text).strip()
     upper = cleaned.upper()
@@ -137,30 +153,101 @@ def _encode_image_b64(image_path: Path) -> str:
     return base64.b64encode(image_path.read_bytes()).decode("ascii")
 
 
+def _sanitize_error_text(msg: str) -> str:
+    return re.sub(r"([?&]key=)[^&\s'\"]+", r"\1REDACTED", str(msg))
+
+
+def _parse_reset_seconds(raw_val: Optional[str]) -> Optional[float]:
+    if not raw_val:
+        return None
+    s = raw_val.strip().lower()
+    try:
+        return float(s)
+    except ValueError:
+        pass
+    m_min = re.search(r"(\d+(?:\.\d+)?)m", s)
+    m_sec = re.search(r"(\d+(?:\.\d+)?)s", s)
+    total = 0.0
+    if m_min:
+        total += float(m_min.group(1)) * 60.0
+    if m_sec:
+        total += float(m_sec.group(1))
+    return total if total > 0 else None
+
+
+def _post_with_retry(
+    url: str,
+    json_payload: Dict[str, Any],
+    headers: Optional[Dict[str, str]] = None,
+    timeout: float = 45.0,
+    max_retries: int = 4,
+) -> httpx.Response:
+    """Posts JSON with smart backoff on transient 429/503 RPM/TPM limits; fails fast on daily quota exhaustion."""
+    last_exc: Optional[Exception] = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = httpx.post(url, headers=headers, json=json_payload, timeout=timeout)
+            if resp.status_code in (429, 503) and attempt < max_retries:
+                body_lower = resp.text.lower()
+                if "perday" in body_lower or "limit: 20" in body_lower:
+                    resp.raise_for_status()
+                wait_s = (
+                    _parse_reset_seconds(resp.headers.get("Retry-After"))
+                    or _parse_reset_seconds(resp.headers.get("x-ratelimit-reset-tokens"))
+                    or float(4 * (2 ** attempt))
+                )
+                time.sleep(min(30.0, max(2.0, wait_s + 1.0)))
+                continue
+            resp.raise_for_status()
+            return resp
+        except httpx.TimeoutException as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(float(2 * (attempt + 1)))
+                continue
+            raise
+        except httpx.HTTPStatusError as exc:
+            last_exc = exc
+            raise
+    if last_exc:
+        raise last_exc
+    raise RuntimeError("Unexpected retry exhaustion")
+
+
 def _call_gemini_vision(image_path: Path, prompt: str, model_id: Optional[str] = None) -> str:
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY / GOOGLE_API_KEY is not configured.")
-    model = model_id or os.environ.get("GEMINI_VISION_MODEL", "gemini-2.5-flash")
+    model = model_id or os.environ.get("GEMINI_VISION_MODEL", "gemini-3.1-flash-lite")
     b64 = _encode_image_b64(image_path)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = {
         "contents": [
             {
                 "parts": [
-                    {"text": prompt + "\nReply with ONLY the single canonical answer label."},
+                    {
+                        "text": prompt
+                        + '\nRespond ONLY with valid JSON: {"answer": "<CANONICAL_LABEL>"}.'
+                    },
                     {"inline_data": {"mime_type": "image/png", "data": b64}},
                 ]
             }
         ],
-        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 64},
+        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1024},
     }
-    resp = httpx.post(url, json=payload, timeout=45.0)
-    resp.raise_for_status()
+    resp = _post_with_retry(url, json_payload=payload, timeout=45.0)
     data = resp.json()
     candidates = data.get("candidates", [])
-    parts = candidates[0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts).strip()
+    parts = candidates[0]["content"].get("parts", [])
+    return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+
+
+def _call_gemini_lite_vision(image_path: Path, prompt: str) -> str:
+    return _call_gemini_vision(
+        image_path,
+        prompt,
+        model_id=os.environ.get("GEMINI_LITE_VISION_MODEL", "gemini-3.5-flash-lite"),
+    )
 
 
 def _call_openai_vision(image_path: Path, prompt: str, model_id: Optional[str] = None) -> str:
@@ -183,13 +270,12 @@ def _call_openai_vision(image_path: Path, prompt: str, model_id: Optional[str] =
             }
         ],
     }
-    resp = httpx.post(
+    resp = _post_with_retry(
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json=payload,
+        json_payload=payload,
         timeout=45.0,
     )
-    resp.raise_for_status()
     return resp.json()["choices"][0]["message"]["content"].strip()
 
 
@@ -197,34 +283,38 @@ def _call_groq_vision(image_path: Path, prompt: str, model_id: Optional[str] = N
     api_key = os.environ.get("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError("GROQ_API_KEY is not configured.")
-    model = model_id or os.environ.get("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+    model = model_id or os.environ.get("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
     b64 = _encode_image_b64(image_path)
     payload = {
         "model": model,
         "temperature": 0.0,
-        "max_tokens": 64,
+        "max_tokens": 512,
         "messages": [
+            {
+                "role": "system",
+                "content": 'You are a strict industrial safety visual evaluator. Respond ONLY with valid JSON: {"answer": "<CANONICAL_LABEL>"}.',
+            },
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": prompt + "\nReply with ONLY the single canonical answer label."},
+                    {"type": "text", "text": prompt + '\nRespond ONLY with valid JSON: {"answer": "<CANONICAL_LABEL>"}.'},
                     {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
                 ],
-            }
+            },
         ],
     }
-    resp = httpx.post(
+    resp = _post_with_retry(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json=payload,
+        json_payload=payload,
         timeout=45.0,
     )
-    resp.raise_for_status()
     return resp.json()["choices"][0]["message"]["content"].strip()
 
 
 MODEL_ADAPTERS = {
     "gemini": _call_gemini_vision,
+    "gemini_lite": _call_gemini_lite_vision,
     "openai": _call_openai_vision,
     "groq": _call_groq_vision,
 }
@@ -385,16 +475,23 @@ def evaluate_batch(
         by_diff_counts: Dict[str, Dict[str, int]] = {}
         confusion_pairs: Dict[str, int] = {}
 
-        for tdir, spec, qa in eval_tasks:
+        for idx_task, (tdir, spec, qa) in enumerate(eval_tasks):
             image_path = tdir / "image.png"
+            print(
+                f"[evaluator] {model_key} ({idx_task + 1}/{len(eval_tasks)}): {spec['task_id']}",
+                file=sys.stderr,
+                flush=True,
+            )
             try:
                 if dry_run:
                     raw_pred = _dry_run_probe_predict(model_key, spec, qa)
                 else:
                     raw_pred = MODEL_ADAPTERS[model_key](image_path, qa["question"])
+                    time.sleep(0.6)
             except Exception as exc:
-                api_errors.append({"model": model_key, "task_id": spec["task_id"], "error": str(exc)})
-                raw_pred = f"API_ERROR: {exc}"
+                safe_err = _sanitize_error_text(str(exc))
+                api_errors.append({"model": model_key, "task_id": spec["task_id"], "error": safe_err})
+                raw_pred = f"API_ERROR: {safe_err}"
 
             graded = grade_response(raw_pred, qa)
             arch = spec["archetype"]
@@ -444,9 +541,10 @@ def evaluate_batch(
         }
 
         label_map = {
-            "gemini": "Google Gemini Vision",
+            "gemini": "Gemini 3.1 Flash-Lite",
+            "gemini_lite": "Gemini 3.5 Flash-Lite",
             "openai": "OpenAI GPT-4o-mini",
-            "groq": "Groq Llama-4 Vision",
+            "groq": "Groq Qwen3.8-27B Vision",
             "dryrun_oracle_probe": "Dry-Run Oracle Probe",
             "dryrun_uncalibrated_rgb": "Dry-Run Uncalibrated Heuristic",
         }
